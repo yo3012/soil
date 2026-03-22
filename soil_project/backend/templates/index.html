@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soil Analysis</title>
+</head>
+<body>
+
+<h1>Soil Analysis Result</h1>
+
+Moisture : <span id="moisture"></span><br><br>
+pH : <span id="ph"></span><br><br>
+Soil Type : <span id="soil"></span><br><br>
+Crop Recommendation : <span id="crop"></span><br><br>
+Agriculture : <span id="agri"></span><br><br>
+Construction : <span id="construction"></span><br><br>
+
+<button onclick="checkSoil()">Check Soil</button>
+
+<script>
+function checkSoil() {
+    fetch('/read')
+    .then(response => response.json())
+    .then(data => {
+
+        let moisture = parseInt(data.moisture);
+        let ph = parseInt(data.ph);
+
+        document.getElementById("moisture").innerHTML = moisture;
+        document.getElementById("ph").innerHTML = ph;
+
+        // 🔥 SIMPLE LOGIC (example)
+        let soilType = "";
+        let crop = "";
+        let agri = "";
+        let construction = "";
+
+        if (moisture > 800) {
+            soilType = "Clay";
+            crop = "Rice";
+            agri = "Good";
+            construction = "Not Suitable";
+        } else if (moisture > 400) {
+            soilType = "Loamy";
+            crop = "Wheat";
+            agri = "Moderate";
+            construction = "Suitable";
+        } else {
+            soilType = "Sandy";
+            crop = "Millets";
+            agri = "Low";
+            construction = "Suitable";
+        }
+
+        // 🔥 Show in UI
+        document.getElementById("soil").innerHTML = soilType;
+        document.getElementById("crop").innerHTML = crop;
+        document.getElementById("agri").innerHTML = agri;
+        document.getElementById("construction").innerHTML = construction;
+
+    })
+    .catch(error => {
+        console.error("ERROR:", error);
+        alert("Backend connection problem!");
+    });
+}
+</script>
+
+</body>
+</html>

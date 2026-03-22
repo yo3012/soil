@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="test()">Test Backend</button>
+
+<script>
+function test(){
+
+fetch("http://127.0.0.1:5000/predict",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+nitrogen:50,
+phosphorus:40,
+potassium:30,
+ph:6.5,
+electrical_conductivity:1,
+organic_carbon:0.5,
+moisture:30,
+temperature:28,
+rainfall:500
+})
+})
+.then(res=>res.json())
+.then(data=>alert(data.recommended_crop))
+.catch(err=>alert("Error"));
+}
+</script>
+
+</body>
+</html>
